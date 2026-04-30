@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Silkscreen", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-cyan-glow: #00f2ff;
+  --color-magenta-glow: #ff00ff;
+}
+
+@layer base {
+  body {
+    @apply bg-black text-white overflow-hidden;
+    background-image: radial-gradient(circle at 2px 2px, rgba(255, 255, 255, 0.05) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+
+  /* Scanline Effect */
+  body::before {
+    content: " ";
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    z-index: 100;
+    background-size: 100% 4px, 3px 100%;
+    pointer-events: none;
+    opacity: 0.3;
+  }
+}
+
+@keyframes glitch-skew {
+  0% { transform: skew(0deg); }
+  20% { transform: skew(-5deg); }
+  24% { transform: skew(5deg); }
+  28% { transform: skew(0deg); }
+  100% { transform: skew(0deg); }
+}
+
+@keyframes noise-anim {
+  0% { clip: rect(40px, 9999px, 5px, 0); }
+  5% { clip: rect(12px, 9999px, 90px, 0); }
+  10% { clip: rect(66px, 9999px, 12px, 0); }
+  15% { clip: rect(22px, 9999px, 45px, 0); }
+  20% { clip: rect(82px, 9999px, 32px, 0); }
+  25% { clip: rect(5px, 9999px, 78px, 0); }
+  100% { clip: rect(5px, 9999px, 78px, 0); }
+}
+
+.glitch-text {
+  position: relative;
+  animation: glitch-skew 4s infinite linear alternate-reverse;
+}
+
+.glitch-text::before {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: -2px;
+  text-shadow: 2px 0 #ff00ff;
+  background: black;
+  overflow: hidden;
+  clip: rect(0, 900px, 0, 0);
+  animation: noise-anim 2s infinite linear alternate-reverse;
+}
+
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 2px;
+  text-shadow: -2px 0 #00f2ff;
+  background: black;
+  overflow: hidden;
+  clip: rect(0, 900px, 0, 0);
+  animation: noise-anim 3s infinite linear alternate-reverse;
+}
